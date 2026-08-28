@@ -138,6 +138,45 @@ body {
   font-style: italic;
 }
 
+.extra-cost-title {
+  font-family: Arial, sans-serif;
+  font-size: 8.5pt;
+  font-weight: bold;
+  color: #8ba8c8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 10px 0 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #3a5070;
+}
+
+.extra-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.extra-check-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: #4a7fc1;
+  flex-shrink: 0;
+}
+
+.extra-check-row span {
+  font-family: Arial, sans-serif;
+  font-size: 9.5pt;
+  color: #ddd;
+}
+
+.extra-amount {
+  margin: 0 0 8px 22px !important;
+  width: calc(100% - 22px) !important;
+}
+
 .btn-export {
   width: 100%;
   padding: 12px 10px;
@@ -368,6 +407,8 @@ body {
   .form-panel select { padding: 10px 10px; font-size: 13pt; min-height: 44px; }
   .pkg-check-row input[type="checkbox"] { width: 20px; height: 20px; }
   .pkg-check-row span { font-size: 12pt; }
+  .extra-check-row input[type="checkbox"] { width: 20px; height: 20px; }
+  .extra-check-row span { font-size: 12pt; }
   .form-panel .btn-export { display: none; }
   .preview-area { padding: 10px 8px 10px; overflow-x: hidden; display: none; }
   .preview-area.tab-active { display: block; }
@@ -472,6 +513,31 @@ body {
         <input type="text" id="tl1" value="30 giây" oninput="render()">
         <label>Số lượng video output</label>
         <input type="text" id="sl1" value="1 video" oninput="render()">
+
+        <div class="extra-cost-title">Chi phí phát sinh thêm</div>
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkFood1" onchange="toggleExtra(1,'Food'); render();">
+          <span>Chi phí thực phẩm</span>
+        </label>
+        <input type="number" id="cpFood1" class="extra-amount" placeholder="VD: 3000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkChef1" onchange="toggleExtra(1,'Chef'); render();">
+          <span>Chi phí đầu bếp</span>
+        </label>
+        <input type="number" id="cpChef1" class="extra-amount" placeholder="VD: 2000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkBar1" onchange="toggleExtra(1,'Bar'); render();">
+          <span>Chi phí bartender</span>
+        </label>
+        <input type="number" id="cpBar1" class="extra-amount" placeholder="VD: 1500000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkProps1" onchange="toggleExtra(1,'Props'); render();">
+          <span>Chi phí đạo cụ</span>
+        </label>
+        <input type="number" id="cpProps1" class="extra-amount" placeholder="VD: 1000000" min="0" oninput="render()" style="display:none;">
       </div>
 
       <!-- Gói 2 -->
@@ -486,6 +552,31 @@ body {
         <input type="text" id="tl2" value="dưới 50 giây" oninput="render()">
         <label>Số lượng video output</label>
         <input type="text" id="sl2" value="1 video" oninput="render()">
+
+        <div class="extra-cost-title">Chi phí phát sinh thêm</div>
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkFood2" onchange="toggleExtra(2,'Food'); render();">
+          <span>Chi phí thực phẩm</span>
+        </label>
+        <input type="number" id="cpFood2" class="extra-amount" placeholder="VD: 3000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkChef2" onchange="toggleExtra(2,'Chef'); render();">
+          <span>Chi phí đầu bếp</span>
+        </label>
+        <input type="number" id="cpChef2" class="extra-amount" placeholder="VD: 2000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkBar2" onchange="toggleExtra(2,'Bar'); render();">
+          <span>Chi phí bartender</span>
+        </label>
+        <input type="number" id="cpBar2" class="extra-amount" placeholder="VD: 1500000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkProps2" onchange="toggleExtra(2,'Props'); render();">
+          <span>Chi phí đạo cụ</span>
+        </label>
+        <input type="number" id="cpProps2" class="extra-amount" placeholder="VD: 1000000" min="0" oninput="render()" style="display:none;">
       </div>
 
       <!-- Gói 3 -->
@@ -500,6 +591,31 @@ body {
         <input type="text" id="tl3" value="dưới 50 giây" oninput="render()">
         <label>Số lượng video output</label>
         <input type="text" id="sl3" value="1 video chính + 2 video phụ" oninput="render()">
+
+        <div class="extra-cost-title">Chi phí phát sinh thêm</div>
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkFood3" onchange="toggleExtra(3,'Food'); render();">
+          <span>Chi phí thực phẩm</span>
+        </label>
+        <input type="number" id="cpFood3" class="extra-amount" placeholder="VD: 3000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkChef3" onchange="toggleExtra(3,'Chef'); render();">
+          <span>Chi phí đầu bếp</span>
+        </label>
+        <input type="number" id="cpChef3" class="extra-amount" placeholder="VD: 2000000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkBar3" onchange="toggleExtra(3,'Bar'); render();">
+          <span>Chi phí bartender</span>
+        </label>
+        <input type="number" id="cpBar3" class="extra-amount" placeholder="VD: 1500000" min="0" oninput="render()" style="display:none;">
+
+        <label class="extra-check-row">
+          <input type="checkbox" id="chkProps3" onchange="toggleExtra(3,'Props'); render();">
+          <span>Chi phí đạo cụ</span>
+        </label>
+        <input type="number" id="cpProps3" class="extra-amount" placeholder="VD: 1000000" min="0" oninput="render()" style="display:none;">
       </div>
 
       <div class="vat-note">VAT mặc định 8% — tự động tính cho từng gói.</div>
@@ -525,16 +641,32 @@ body {
 <script>
 const VAT = 0.08;
 
+const EXTRA_ITEMS = [
+  { key: 'Food',  label: 'Chi phí thực phẩm' },
+  { key: 'Chef',  label: 'Chi phí đầu bếp' },
+  { key: 'Bar',   label: 'Chi phí bartender' },
+  { key: 'Props', label: 'Chi phí đạo cụ' },
+];
+
 function v(id)   { return document.getElementById(id).value.trim(); }
 function chk(id) { return document.getElementById(id).checked; }
 function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
 function fmt(n)  { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-function calcPkg(cp) {
-  const chiPhi = Math.round(cp);
-  const vat    = Math.round(chiPhi * VAT);
-  const total  = chiPhi + vat;
-  return { chiPhi, vat, total };
+// Chi phí phát sinh (thực phẩm/đầu bếp/bartender/đạo cụ) đã tick + có số tiền, riêng theo từng gói
+function getExtraCosts(pkgNum) {
+  return EXTRA_ITEMS
+    .map(it => ({ ...it, amount: num('cp' + it.key + pkgNum) }))
+    .filter(it => chk('chk' + it.key + pkgNum) && it.amount > 0);
+}
+
+// Chi phí dịch vụ + chi phí phát sinh -> VAT -> Tổng cộng
+function calcPkg(cp, extra) {
+  const chiPhi   = Math.round(cp);
+  const subtotal = chiPhi + Math.round(extra || 0);
+  const vat      = Math.round(subtotal * VAT);
+  const total    = subtotal + vat;
+  return { chiPhi, subtotal, vat, total };
 }
 
 function togglePkg(n) {
@@ -542,30 +674,19 @@ function togglePkg(n) {
     document.getElementById('chk' + n).checked ? 'block' : 'none';
 }
 
+function toggleExtra(pkgNum, key) {
+  document.getElementById('cp' + key + pkgNum).style.display =
+    document.getElementById('chk' + key + pkgNum).checked ? 'block' : 'none';
+}
+
 // ──────────────────────────────────────────────
 // BUILD PACKAGE TABLE
 // ──────────────────────────────────────────────
 function buildPkgTable(pkgNum, chiPhi, thoiLuong, soLuong, loai) {
-  const { chiPhi: cp, vat, total } = calcPkg(chiPhi);
-  let heading = '', subheading = '', col1Content = '', extraRows = '';
-
-  const socialRow = `
-    <tr class="row-gift">
-      <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>${pkgNum === 2 ? 2 : 3}</strong></td>
-      <td class="col-nd">
-        <span class="gift-badge">TẶNG</span>
-        <strong>Đăng bài video ngắn – tăng độ nhận diện thương hiệu</strong>
-        <ul class="cell-list">
-          <li>Youtube: 101 nghìn follow</li>
-          <li>Tiktok: 53 nghìn follow</li>
-          <li>Facebook: 76 nghìn follow</li>
-        </ul>
-      </td>
-      <td class="col-dvt" style="text-align:center;vertical-align:middle;">01</td>
-      <td class="col-dg" style="text-align:right;vertical-align:middle;">10.000.000</td>
-      <td class="col-sl" style="text-align:center;vertical-align:middle;">01</td>
-      <td class="col-tt" style="text-align:center;vertical-align:middle;font-weight:bold;color:#1e6a9e;">Tặng</td>
-    </tr>`;
+  const extras     = getExtraCosts(pkgNum);
+  const extraTotal = extras.reduce((s, e) => s + e.amount, 0);
+  const { chiPhi: cp, subtotal, vat, total } = calcPkg(chiPhi, extraTotal);
+  let heading = '', subheading = '', col1Content = '', giftData = [];
 
   // ── GÓI 1 ──
   if (pkgNum === 1) {
@@ -588,7 +709,7 @@ function buildPkgTable(pkgNum, chiPhi, thoiLuong, soLuong, loai) {
         <li>Kích thước video: Full HD</li>
         <li>Chèn thông tin và hiệu ứng đồ họa phù hợp</li>
       </ul>`;
-    extraRows = '';
+    giftData = [];
   }
 
   // ── GÓI 2 ──
@@ -613,7 +734,15 @@ function buildPkgTable(pkgNum, chiPhi, thoiLuong, soLuong, loai) {
         <li>Kích thước video: Full HD</li>
         <li>Chèn thông tin và hiệu ứng đồ họa phù hợp với ngân sách</li>
       </ul>`;
-    extraRows = socialRow;
+    giftData = [{
+      title: 'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',
+      bullets: `<ul class="cell-list">
+          <li>Youtube: 101 nghìn follow</li>
+          <li>Tiktok: 53 nghìn follow</li>
+          <li>Facebook: 76 nghìn follow</li>
+        </ul>`,
+      dg: '10.000.000'
+    }];
   }
 
   // ── GÓI 3 ──
@@ -640,42 +769,64 @@ function buildPkgTable(pkgNum, chiPhi, thoiLuong, soLuong, loai) {
         <li>Voice off hoàn thiện cho video</li>
         <li>Chèn thông tin và hiệu ứng đồ họa phù hợp</li>
       </ul>`;
-    extraRows = `
-      <tr class="row-gift">
-        <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>2</strong></td>
-        <td class="col-nd">
-          <span class="gift-badge">TẶNG</span>
-          <strong>Chụp ảnh sản phẩm bằng giải pháp độc quyền</strong>
-          <ul class="cell-list">
+    giftData = [
+      {
+        title: 'Chụp ảnh sản phẩm bằng giải pháp độc quyền',
+        bullets: `<ul class="cell-list">
             <li>Tặng bộ 20 ảnh concept bằng giải pháp hình ảnh độc quyền</li>
             <li>Chụp ảnh nền trắng sản phẩm – tách phông mỗi sản phẩm 3 ảnh hoàn thiện</li>
-          </ul>
-        </td>
-        <td class="col-dvt" style="text-align:center;vertical-align:middle;">01</td>
-        <td class="col-dg" style="text-align:right;vertical-align:middle;">15.000.000</td>
-        <td class="col-sl" style="text-align:center;vertical-align:middle;">01</td>
-        <td class="col-tt" style="text-align:center;vertical-align:middle;font-weight:bold;color:#1e6a9e;">Tặng</td>
-      </tr>
-      <tr class="row-gift">
-        <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>3</strong></td>
-        <td class="col-nd">
-          <span class="gift-badge">TẶNG</span>
-          <strong>Đăng bài video ngắn – tăng độ nhận diện thương hiệu</strong>
-          <ul class="cell-list">
+          </ul>`,
+        dg: '15.000.000'
+      },
+      {
+        title: 'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',
+        bullets: `<ul class="cell-list">
             <li>Youtube: 101 nghìn follow</li>
             <li>Tiktok: 53 nghìn follow</li>
             <li>Facebook: 76 nghìn follow</li>
-          </ul>
-        </td>
-        <td class="col-dvt" style="text-align:center;vertical-align:middle;">01</td>
-        <td class="col-dg" style="text-align:right;vertical-align:middle;">10.000.000</td>
-        <td class="col-sl" style="text-align:center;vertical-align:middle;">01</td>
-        <td class="col-tt" style="text-align:center;vertical-align:middle;font-weight:bold;color:#1e6a9e;">Tặng</td>
-      </tr>`;
+          </ul>`,
+        dg: '10.000.000'
+      },
+    ];
   }
 
-  // Row numbering for summary/vat/total
-  const summaryN = pkgNum === 1 ? 2 : pkgNum === 2 ? 3 : 4;
+  // Dòng chi phí phát sinh (thực phẩm/đầu bếp/bartender/đạo cụ) — trả tiền, đánh STT trước
+  let stt = 2;
+  let costRowsHTML = '';
+  extras.forEach(e => {
+    costRowsHTML += `
+        <tr>
+          <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>${stt}</strong></td>
+          <td class="col-nd">${e.label}</td>
+          <td class="col-dvt" style="text-align:center;vertical-align:middle;">Trọn gói</td>
+          <td class="col-dg" style="text-align:right;vertical-align:middle;">${fmt(e.amount)}</td>
+          <td class="col-sl" style="text-align:center;vertical-align:middle;">01</td>
+          <td class="col-tt" style="text-align:right;vertical-align:middle;">${fmt(e.amount)}</td>
+        </tr>`;
+    stt++;
+  });
+
+  // Dòng quà tặng (TẶNG) — miễn phí, đánh STT sau chi phí phát sinh
+  let giftRowsHTML = '';
+  giftData.forEach(g => {
+    giftRowsHTML += `
+        <tr class="row-gift">
+          <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>${stt}</strong></td>
+          <td class="col-nd">
+            <span class="gift-badge">TẶNG</span>
+            <strong>${g.title}</strong>
+            ${g.bullets}
+          </td>
+          <td class="col-dvt" style="text-align:center;vertical-align:middle;">01</td>
+          <td class="col-dg" style="text-align:right;vertical-align:middle;">${g.dg}</td>
+          <td class="col-sl" style="text-align:center;vertical-align:middle;">01</td>
+          <td class="col-tt" style="text-align:center;vertical-align:middle;font-weight:bold;color:#1e6a9e;">Tặng</td>
+        </tr>`;
+    stt++;
+  });
+
+  // Row numbering for summary/vat/total — dịch chuyển theo số dòng chi phí phát sinh + quà tặng
+  const summaryN = stt;
   const vatN     = summaryN + 1;
   const totalN   = vatN + 1;
 
@@ -702,11 +853,12 @@ function buildPkgTable(pkgNum, chiPhi, thoiLuong, soLuong, loai) {
           <td class="col-sl" style="text-align:center;vertical-align:middle;">${soLuong}</td>
           <td class="col-tt" style="text-align:right;vertical-align:middle;">${fmt(cp)}</td>
         </tr>
-        ${extraRows}
+        ${costRowsHTML}
+        ${giftRowsHTML}
         <tr class="row-summary">
           <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>${summaryN}</strong></td>
           <td colspan="4" style="vertical-align:middle;"><strong>Chi phí dịch vụ</strong></td>
-          <td style="text-align:right;vertical-align:middle;"><strong>${fmt(cp)}</strong></td>
+          <td style="text-align:right;vertical-align:middle;"><strong>${fmt(subtotal)}</strong></td>
         </tr>
         <tr class="row-vat">
           <td class="col-stt" style="text-align:center;vertical-align:middle;"><strong>${vatN}</strong></td>
@@ -876,10 +1028,23 @@ async function exportWord() {
     ]});
   }
 
+  function extraCostRow(stt, label, amount) {
+    return new TableRow({children:[
+      mkC([P(String(stt),{bold:true,sz:12,align:AlignmentType.CENTER,after:0})],{w:W[0],va:VerticalAlign.CENTER}),
+      mkC([P(label,{sz:12,after:0})],{w:W[1],va:VerticalAlign.CENTER}),
+      mkC([P('Trọn gói',{sz:12,align:AlignmentType.CENTER,after:0})],{w:W[2],va:VerticalAlign.CENTER}),
+      mkC([P(fmt(amount),{sz:12,align:AlignmentType.RIGHT,after:0})],{w:W[3],va:VerticalAlign.CENTER}),
+      mkC([P('01',{sz:12,align:AlignmentType.CENTER,after:0})],{w:W[4],va:VerticalAlign.CENTER}),
+      mkC([P(fmt(amount),{sz:12,align:AlignmentType.RIGHT,after:0})],{w:W[5],va:VerticalAlign.CENTER}),
+    ]});
+  }
+
   function buildPkg(pkgNum){
-    const {chiPhi:cp,vat,total}=calcPkg(num('cp'+pkgNum));
+    const extras=getExtraCosts(pkgNum);
+    const extraTotal=extras.reduce((s,e)=>s+e.amount,0);
+    const {chiPhi:cp,subtotal,vat,total}=calcPkg(num('cp'+pkgNum),extraTotal);
     const tl=v('tl'+pkgNum), sl=v('sl'+pkgNum);
-    let heading='',subheading='',col1=[],extraRows=[];
+    let heading='',subheading='',col1=[],giftData=[];
     const socialBuls=[CBUL('Youtube: 101 nghìn follow'),CBUL('Tiktok: 53 nghìn follow'),CBUL('Facebook: 76 nghìn follow')];
 
     if(pkgNum===1){
@@ -905,7 +1070,7 @@ async function exportWord() {
         CBUL('Số lượng: '+sl),CBUL('Thời lượng: '+tl),CBUL('Kích thước video: Full HD'),
         CBUL('Chèn thông tin và hiệu ứng đồ họa phù hợp với ngân sách'),
       ];
-      extraRows=[giftRow(2,'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',socialBuls,'10.000.000')];
+      giftData=[{title:'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',bullets:socialBuls,dg:'10.000.000'}];
     } else {
       heading='Gói 3: Gói quay phim TVC PREMIUM';
       subheading='Nghiên cứu đối tượng khách hàng, phân tích insight – thiết kế câu chuyện cho video quảng cáo – Moodboard chi tiết cho dự án';
@@ -919,13 +1084,16 @@ async function exportWord() {
         CBUL('Số lượng: '+sl),CBUL('Thời lượng: '+tl),CBUL('Kích thước video: 4K',{bold:true}),
         CBUL('Thiết kế chữ phù hợp với nội dung video'),CBUL('Voice off hoàn thiện cho video'),CBUL('Chèn thông tin và hiệu ứng đồ họa phù hợp'),
       ];
-      extraRows=[
-        giftRow(2,'Chụp ảnh sản phẩm bằng giải pháp độc quyền',[CBUL('Tặng bộ 20 ảnh concept bằng giải pháp hình ảnh độc quyền'),CBUL('Chụp ảnh nền trắng sản phẩm – tách phông mỗi sản phẩm 3 ảnh hoàn thiện')],'15.000.000'),
-        giftRow(3,'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',socialBuls,'10.000.000'),
+      giftData=[
+        {title:'Chụp ảnh sản phẩm bằng giải pháp độc quyền',bullets:[CBUL('Tặng bộ 20 ảnh concept bằng giải pháp hình ảnh độc quyền'),CBUL('Chụp ảnh nền trắng sản phẩm – tách phông mỗi sản phẩm 3 ảnh hoàn thiện')],dg:'15.000.000'},
+        {title:'Đăng bài video ngắn – tăng độ nhận diện thương hiệu',bullets:socialBuls,dg:'10.000.000'},
       ];
     }
 
-    const sumN=pkgNum===1?2:pkgNum===2?3:4, vatN=sumN+1, totN=vatN+1;
+    let stt=2;
+    const costRowObjs=extras.map(e=>{const r=extraCostRow(stt,e.label,e.amount);stt++;return r;});
+    const giftRowObjs=giftData.map(g=>{const r=giftRow(stt,g.title,g.bullets,g.dg);stt++;return r;});
+    const sumN=stt, vatN=sumN+1, totN=vatN+1;
     const tW=W.reduce((a,b)=>a+b,0);
     const rows=[
       new TableRow({tableHeader:true,children:[mkH('STT',W[0]),mkH('Nội dung',W[1]),mkH('ĐVT',W[2]),mkH('Đơn giá\n(vnđ)',W[3]),mkH('Số lượng',W[4]),mkH('Thành tiền\n(vnđ)',W[5])]}),
@@ -937,11 +1105,12 @@ async function exportWord() {
         mkC([P(sl,{sz:12,align:AlignmentType.CENTER,after:0})],{w:W[4],va:VerticalAlign.CENTER}),
         mkC([P(fmt(cp),{sz:12,align:AlignmentType.RIGHT,after:0})],{w:W[5],va:VerticalAlign.CENTER}),
       ]}),
-      ...extraRows,
+      ...costRowObjs,
+      ...giftRowObjs,
       new TableRow({children:[
         mkC([P(String(sumN),{bold:true,sz:12,col:DB,align:AlignmentType.CENTER,after:0})],{w:W[0],bg:LB,va:VerticalAlign.CENTER}),
         mkC([P('Chi phí dịch vụ',{bold:true,sz:12,col:DB,after:0})],{w:W[1]+W[2]+W[3]+W[4],bg:LB,va:VerticalAlign.CENTER,cs:4}),
-        mkC([P(fmt(cp),{bold:true,sz:12,col:DB,align:AlignmentType.RIGHT,after:0})],{w:W[5],bg:LB,va:VerticalAlign.CENTER}),
+        mkC([P(fmt(subtotal),{bold:true,sz:12,col:DB,align:AlignmentType.RIGHT,after:0})],{w:W[5],bg:LB,va:VerticalAlign.CENTER}),
       ]}),
       new TableRow({children:[
         mkC([P(String(vatN),{bold:true,sz:12,col:GT,align:AlignmentType.CENTER,after:0})],{w:W[0],bg:GB,va:VerticalAlign.CENTER}),
