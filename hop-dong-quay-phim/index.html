@@ -58,6 +58,20 @@
   .btn-remove-svc:hover { background: #fff0f0; border-color: #f5a5a5; color: #c00; }
   .btn-add-svc { background: none; color: #333; border: 1.5px dashed #ccc; border-radius: 8px; font-size: 13px; font-weight: 600; padding: 9px 12px; cursor: pointer; width: 100%; margin-top: 4px; transition: border-color 0.2s, color 0.2s; text-align: left; }
   .btn-add-svc:hover { border-color: #111; color: #111; }
+  /* Payment schedule */
+  .pay-box { margin: 4px 0 12px; padding-top: 10px; border-top: 1px dashed #e0e0e0; }
+  .pay-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pay-preset { background: #f5f5f5; border: 1.5px solid #ddd; border-radius: 16px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #333; cursor: pointer; }
+  .pay-preset:hover, .pay-preset.active { background: #111; border-color: #111; color: #fff; }
+  .pay-row { display: grid; grid-template-columns: 1fr 90px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .pay-row .pay-name { font-size: 13px; font-weight: 600; color: #222; }
+  .pay-row .pay-cond { font-size: 11px; color: #888; font-weight: 400; display: block; margin-top: 1px; }
+  .pay-row .pay-pct { position: relative; }
+  .pay-row .pay-pct input { width: 100%; padding: 9px 26px 9px 10px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 16px; font-family: inherit; text-align: right; }
+  .pay-row .pay-pct input:focus { outline: none; border-color: #111; }
+  .pay-row .pay-pct input[readonly] { background: #f3f3f3; color: #555; }
+  .pay-row .pay-pct::after { content: '%'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #888; font-size: 14px; }
+  .pay-warn { font-size: 12px; color: #c00; font-weight: 600; min-height: 0; }
   @media (max-width: 768px) {
     .form-row { grid-template-columns: 1fr; }
     .form-row.triple { grid-template-columns: 1fr; }
@@ -258,17 +272,36 @@
       <button class="btn-add-svc" type="button" onclick="addExtraService()">+ Thêm dịch vụ bổ sung</button>
     </div>
 
+    <!-- Tiến độ thanh toán -->
+    <div class="pay-box">
+      <span class="svc-section-label">Tiến độ thanh toán</span>
+      <div class="pay-presets">
+        <button type="button" class="pay-preset" onclick="setPayPreset([50,50])">50 / 50</button>
+        <button type="button" class="pay-preset" onclick="setPayPreset([40,40,20])">40 / 40 / 20</button>
+        <button type="button" class="pay-preset" onclick="setPayPreset([30,40,30])">30 / 40 / 30</button>
+        <button type="button" class="pay-preset" onclick="setPayPreset([30,30,20,20])">30 / 30 / 20 / 20</button>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Số lần thanh toán</label>
+          <select id="payCount" onchange="onPayCountChange()">
+            <option value="2">2 lần</option>
+            <option value="3" selected>3 lần</option>
+            <option value="4">4 lần</option>
+          </select>
+        </div>
+      </div>
+      <div id="payRows"></div>
+      <div id="payWarn" class="pay-warn"></div>
+    </div>
+
     <div class="price-summary">
       <div class="price-line"><span class="label">Phí quay phim</span><span class="value" id="dispSvc">0</span></div>
       <div id="dispExtraLines"></div>
       <div class="price-line sub-total"><span class="label">Tổng tiền dịch vụ</span><span class="value" id="dispTS">0</span></div>
       <div class="price-line"><span class="label">VAT 8%</span><span class="value" id="dispVAT">0</span></div>
       <div class="price-line total"><span class="label">Tổng cộng</span><span class="value" id="dispTotal">0</span></div>
-      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #ccc">
-        <div class="price-line"><span class="label">Thanh toán lần 1 (40%)</span><span class="value" id="dispDep1">0</span></div>
-        <div class="price-line"><span class="label">Thanh toán lần 2 (40%)</span><span class="value" id="dispDep2">0</span></div>
-        <div class="price-line"><span class="label">Thanh toán lần 3 (20%)</span><span class="value" id="dispRem">0</span></div>
-      </div>
+      <div id="dispPayLines" style="margin-top:8px;padding-top:8px;border-top:1px dashed #ccc"></div>
     </div>
   </div>
 
@@ -277,7 +310,7 @@
     <button class="btn btn-all" onclick="generateAll()">⬇ Tạo Bộ 3 Văn Bản</button>
     <div class="section-sep">hoặc tạo riêng từng file</div>
     <button class="btn btn-single" onclick="generateSingle('contract')">Hợp đồng dịch vụ</button>
-    <button class="btn btn-single" onclick="generateSingle('payment')">Giấy đề nghị thanh toán (40% lần 1)</button>
+    <button class="btn btn-single" id="btnPayment" onclick="generateSingle('payment')">Giấy đề nghị đặt cọc (40% lần 1)</button>
     <button class="btn btn-single" onclick="generateSingle('settlement')">Biên bản nghiệm thu & thanh lý</button>
     <div class="btn-info">File .docx tải về máy. Mã HĐ = DDMM/YYYY/CC-[viết tắt Bên A]</div>
   </div>
@@ -381,6 +414,97 @@ function getExtraServices() {
   return result;
 }
 
+// ===== TIẾN ĐỘ THANH TOÁN (2–4 lần) =====
+const PAY_DEFAULT = { 2:[50,50], 3:[40,40,20], 4:[30,30,20,20] };
+let PAY_PCTS = PAY_DEFAULT[3].slice();
+
+function fmtPct(p) { return String(Math.round(p*100)/100).replace('.', ','); }
+function parsePct(s) { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? 0 : v; }
+
+// Mô tả điều kiện từng đợt — tự động theo vị trí
+function payStageName(i, n) {
+  if(i === 0) return 'Lần 1 — Đặt cọc';
+  return 'Lần ' + (i+1);
+}
+function payStageCond(i, n) {
+  if(i === 0) return 'Sau khi ký HĐ, trước ngày quay';
+  if(i === n-1) return 'Sau khi hoàn thiện theo Điều 1';
+  if(i === 1) return 'Sau khi kết thúc ngày quay';
+  return 'Sau khi bàn giao bản dựng lần 1';
+}
+
+function syncLastPct() {
+  const n = PAY_PCTS.length;
+  let s = 0; for(let i=0;i<n-1;i++) s += PAY_PCTS[i];
+  PAY_PCTS[n-1] = Math.round((100 - s)*100)/100;
+}
+
+function renderPayRows() {
+  const n = PAY_PCTS.length;
+  syncLastPct();
+  const box = $('payRows');
+  box.innerHTML = '';
+  PAY_PCTS.forEach(function(p, i) {
+    const last = i === n-1;
+    const row = document.createElement('div');
+    row.className = 'pay-row';
+    row.innerHTML =
+      '<div><span class="pay-name">' + payStageName(i,n) + '</span><span class="pay-cond">' + payStageCond(i,n) + (last ? ' · tự tính phần còn lại' : '') + '</span></div>' +
+      '<div class="pay-pct"><input type="text" inputmode="decimal" data-i="' + i + '" value="' + fmtPct(p) + '"' + (last ? ' readonly tabindex="-1"' : '') + '></div>';
+    box.appendChild(row);
+  });
+  box.querySelectorAll('input:not([readonly])').forEach(function(inp) {
+    inp.addEventListener('input', function() {
+      PAY_PCTS[+inp.dataset.i] = parsePct(inp.value);
+      syncLastPct();
+      const lastInp = box.querySelector('input[data-i="' + (PAY_PCTS.length-1) + '"]');
+      if(lastInp) lastInp.value = fmtPct(PAY_PCTS[PAY_PCTS.length-1]);
+      markActivePreset();
+      calculatePrices();
+    });
+  });
+  markActivePreset();
+}
+
+function markActivePreset() {
+  const key = PAY_PCTS.join('/');
+  document.querySelectorAll('.pay-preset').forEach(function(b) {
+    b.classList.toggle('active', b.textContent.replace(/\s/g,'') === key);
+  });
+}
+
+function onPayCountChange() {
+  PAY_PCTS = PAY_DEFAULT[+$('payCount').value].slice();
+  renderPayRows();
+  calculatePrices();
+}
+function setPayPreset(arr) {
+  $('payCount').value = String(arr.length);
+  PAY_PCTS = arr.slice();
+  renderPayRows();
+  calculatePrices();
+}
+
+// Trả về lỗi (string) nếu tỷ lệ không hợp lệ, ngược lại ''
+function payError() {
+  for(let i=0;i<PAY_PCTS.length;i++) {
+    if(!(PAY_PCTS[i] > 0)) return 'Tỷ lệ lần ' + (i+1) + ' phải lớn hơn 0% (tổng các lần = 100%).';
+  }
+  return '';
+}
+
+// Chia tổng tiền theo tỷ lệ; lần cuối = phần còn lại để tổng khớp tuyệt đối
+function computeInstallments(total) {
+  const n = PAY_PCTS.length;
+  const out = []; let acc = 0;
+  PAY_PCTS.forEach(function(p, i) {
+    const amt = (i === n-1) ? total - acc : Math.round(total * p / 100);
+    acc += amt;
+    out.push({ idx: i+1, pct: p, pctTxt: fmtPct(p), amt: amt, fAmt: fmt(amt), words: numToVi(amt) });
+  });
+  return out;
+}
+
 function calculatePrices() {
   const p      = parseNum($('servicePrice').value);
   const extras = getExtraServices();
@@ -388,16 +512,22 @@ function calculatePrices() {
   const ts   = p + extraTotal;
   const v    = Math.round(ts * 0.08);
   const tot  = ts + v;
-  const dep1 = Math.round(tot * 0.4);
-  const dep2 = Math.round(tot * 0.4);
-  const rem  = tot - dep1 - dep2;
   $('dispSvc').textContent   = fmt(p);
   $('dispTS').textContent    = fmt(ts);
   $('dispVAT').textContent   = fmt(v);
   $('dispTotal').textContent = fmt(tot);
-  $('dispDep1').textContent  = fmt(dep1);
-  $('dispDep2').textContent  = fmt(dep2);
-  $('dispRem').textContent   = fmt(rem);
+  const err = payError();
+  $('payWarn').textContent = err;
+  const pl = $('dispPayLines');
+  pl.innerHTML = '';
+  computeInstallments(tot).forEach(function(it, i) {
+    const div = document.createElement('div');
+    div.className = 'price-line';
+    div.innerHTML = '<span class="label">' + (i===0 ? 'Đặt cọc — lần 1' : 'Thanh toán lần ' + it.idx) + ' (' + it.pctTxt + '%)</span><span class="value">' + fmt(it.amt) + '</span>';
+    pl.appendChild(div);
+  });
+  const bp = $('btnPayment');
+  if(bp && !bp.disabled) bp.textContent = 'Giấy đề nghị đặt cọc (' + fmtPct(PAY_PCTS[0]) + '% lần 1)';
   // render extra lines
   const el = $('dispExtraLines');
   el.innerHTML = '';
@@ -511,9 +641,7 @@ function getData(){
   const totalService = mainPrice + extraTotal;
   const vat  = Math.round(totalService * 0.08);
   const total= totalService + vat;
-  const dep1 = Math.round(total * 0.4);
-  const dep2 = Math.round(total * 0.4);
-  const rem  = total - dep1 - dep2;
+  const pays = computeInstallments(total);
   const videoSub = parseInt($('videoSub').value)||0;
   return {
     contractType:    type,
@@ -539,18 +667,12 @@ function getData(){
     shootTime:       $('shootTime').value||cfg.shootTime,
     shootDays:       $('shootDays').value||'một (01)',
     shootLocation:   $('shootLocation').value||'.....................',
-    mainPrice, extras, extraTotal, totalService, vat, total, dep1, dep2, rem,
+    mainPrice, extras, extraTotal, totalService, vat, total, pays,
     fMainP:  fmt(mainPrice),
     fTS:     fmt(totalService),
     fV:      fmt(vat),
     fT:      fmt(total),
-    fDep1:   fmt(dep1),
-    fDep2:   fmt(dep2),
-    fRem:    fmt(rem),
     totalWords: numToVi(total),
-    dep1Words:  numToVi(dep1),
-    dep2Words:  numToVi(dep2),
-    remWords:   numToVi(rem),
   };
 }
 
@@ -663,22 +785,19 @@ function buildDieu2to7(d, c) {
   c.push(priceTable(d.fMainP, d.extras, d.fTS, d.fV, d.fT, d.totalWords));
 
   c.push(P([T('3.2  Điều khoản thanh toán')],{before:160}));
-  c.push(P([
-    T('- Bên A sẽ thanh toán lần 1 cho bên B 40% giá trị hợp đồng trước khi buổi quay phim diễn ra, ngay sau khi ký hợp đồng và bên A nhận được Giấy đề nghị thanh toán lần 1 với số tiền là '),
-    T(d.fDep1 + ' VNĐ ',{bold:true}),
-    T('(Bằng chữ: ' + d.dep1Words + ')./.', {bold:true,italics:true}),
-  ]));
-  c.push(P([
-    T('- Bên A sẽ thanh toán lần 2 cho bên B 40% giá trị hợp đồng còn lại sau khi đã kết thúc ngày quay phim lần 02 với số tiền là '),
-    T(d.fDep2 + ' VNĐ ',{bold:true}),
-    T('(Bằng chữ: ' + d.dep2Words + ')./.', {bold:true,italics:true}),
-  ]));
-  c.push(P([
-    T('- Bên A sẽ thanh toán lần 3 cho bên B 20% giá trị hợp đồng còn lại sau khi đã hoàn thiện theo Điều 1 của hợp đồng với số tiền là '),
-    T(d.fRem + ' VNĐ ',{bold:true}),
-    T('(Bằng chữ: ' + d.remWords + ')./.',{bold:true,italics:true}),
-    T(', trong vòng 05 ngày kể từ khi bên B hoàn thành toàn bộ công việc theo Điều 1 cho Bên A và Bên A nhận được các giấy tờ sau:'),
-  ]));
+  const nPay = d.pays.length;
+  d.pays.forEach(function(it, i) {
+    const amt = [T(it.fAmt + ' VNĐ ',{bold:true}), T('(Bằng chữ: ' + it.words + './.)',{bold:true,italics:true})];
+    if(i === 0) {
+      c.push(P([T('- Bên A sẽ đặt cọc (thanh toán lần 1) cho bên B ' + it.pctTxt + '% giá trị hợp đồng trước khi buổi quay phim diễn ra, ngay sau khi ký hợp đồng và bên A nhận được Giấy đề nghị đặt cọc với số tiền là '), ...amt]));
+    } else if(i === nPay-1) {
+      c.push(P([T('- Bên A sẽ thanh toán lần ' + it.idx + ' cho bên B ' + it.pctTxt + '% giá trị hợp đồng còn lại sau khi bên B đã hoàn thiện theo Điều 1 của hợp đồng với số tiền là '), ...amt,
+        T(', trong vòng 05 ngày kể từ khi bên B hoàn thành toàn bộ công việc theo Điều 1 cho Bên A và Bên A nhận được các giấy tờ sau:')]));
+    } else {
+      const cond = i === 1 ? 'sau khi đã kết thúc ngày quay phim' : 'sau khi bên B bàn giao bản dựng video lần 1';
+      c.push(P([T('- Bên A sẽ thanh toán lần ' + it.idx + ' cho bên B ' + it.pctTxt + '% giá trị hợp đồng ' + cond + ' với số tiền là '), ...amt]));
+    }
+  });
   ['+  Giấy đề nghị thanh toán', '+  Biên bản nghiệm thu sản phẩm hoàn thiện', '+  Hóa đơn giá trị gia tăng']
     .forEach(x => c.push(P([T(x)],{indent:{left:720}})));
   c.push(P([T('- Hình ảnh, video sẽ bàn giao sau khi bên A thanh toán cho bên B 100% giá trị hợp đồng.')]));
@@ -758,10 +877,11 @@ function buildContract(d) {
   return makeDoc(c);
 }
 
-// ===== DOC 2: GIẤY ĐỀ NGHỊ THANH TOÁN — lần 1 (40%) =====
+// ===== DOC 2: GIẤY ĐỀ NGHỊ ĐẶT CỌC — lần 1 =====
 function buildPaymentRequest(d) {
+  const dep = d.pays[0];
   const c = [...docHeader()];
-  c.push(P([T('GIẤY ĐỀ NGHỊ THANH TOÁN',{bold:true,size:28})],{align:AlignmentType.CENTER,after:0}));
+  c.push(P([T('GIẤY ĐỀ NGHỊ ĐẶT CỌC',{bold:true,size:28})],{align:AlignmentType.CENTER,after:0}));
   c.push(P([T('(Số: ' + d.contractNumber + ')',{italics:true})],{align:AlignmentType.CENTER,after:120}));
   c.push(P([T('Hà Nội, Ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y,{italics:true})],{align:AlignmentType.RIGHT,after:200}));
   c.push(P([T('Kính gửi: ',{bold:true}),T(d.clientName.toUpperCase(),{bold:true})],{indent:{left:720}}));
@@ -769,12 +889,13 @@ function buildPaymentRequest(d) {
   c.push(P([T('MST: ' + d.clientTax)]));
   c.push(P([T('Địa chỉ: ' + d.clientAddress)]));
   if(d.clientEmail) c.push(P([T('Email: ' + d.clientEmail)]));
+  if(d.clientBankAccount) c.push(P([T('Số TK: ' + d.clientBankAccount + '          Ngân hàng: ' + d.clientBankName)]));
   c.push(P([
     T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng '),
     T('Số: ' + d.contractNumber,{italics:true}),
-    T(' ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y + ', Công ty TNHH Can Creative đề nghị thanh toán 40% chi phí dịch vụ Quay phim quảng cáo (Thanh toán lần 1), số tiền là '),
-    T(d.fDep1 + ' VNĐ ',{bold:true}),
-    T('(Bằng chữ: ' + d.dep1Words + ')./.', {bold:true,italics:true}),
+    T(' ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y + ', Công ty TNHH Can Creative đề nghị đặt cọc ' + dep.pctTxt + '% chi phí dịch vụ Quay phim quảng cáo, số tiền là '),
+    T(dep.fAmt + ' VNĐ ',{bold:true}),
+    T('(Bằng chữ: ' + dep.words + './.)', {bold:true,italics:true}),
   ],{before:120}));
   c.push(P([T('Số tiền trên gửi vào tài khoản của Công ty TNHH Can Creative theo thông tin:')],{before:120}));
   ['Tên tài khoản: Công ty TNHH Can Creative','Số tài khoản: 3638 6868 8888','Ngân hàng TMCP Á Châu ACB – Chi nhánh Hoàng Cầu']
@@ -793,7 +914,7 @@ function buildPaymentRequest(d) {
   return makeDoc(c);
 }
 
-// ===== DOC 3: BIÊN BẢN NGHIỆM THU & THANH LÝ — 40/40/20 =====
+// ===== DOC 3: BIÊN BẢN NGHIỆM THU & THANH LÝ — theo tiến độ thanh toán đã chọn =====
 function buildSettlement(d) {
   const c = [...docHeader()];
   c.push(P([T('BIÊN BẢN NGHIỆM THU VÀ THANH LÝ HỢP ĐỒNG',{bold:true,size:28})],{align:AlignmentType.CENTER,after:200}));
@@ -822,16 +943,19 @@ function buildSettlement(d) {
 
   // Điều 2
   c.push(P([T('Điều 2: Thanh toán',{bold:true})],{before:160}));
-  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(d.fT + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + d.totalWords + ')./.',{italics:true}),T(' (bao gồm 08% thuế VAT).')]));
-  c.push(P([T('+ Bên A đã thanh toán lần 1 tương đương với 40% giá trị hợp đồng cho bên B số tiền là '),T(d.fDep1 + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + d.dep1Words + ')./.', {italics:true})]));
-  c.push(P([T('+ Bên A cần phải thanh toán lần 2 tương đương 40% giá trị hợp đồng cho Bên B số tiền là '),T(d.fDep2 + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + d.dep2Words + ')./.', {italics:true})]));
-  c.push(P([T('+ Bên A cần phải thanh toán lần 3 tương đương 20% giá trị hợp đồng cho Bên B số tiền là '),T(d.fRem + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + d.remWords + ')./.', {italics:true})]));
+  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(d.fT + ' VNĐ ',{bold:true}),T('(bao gồm 08% thuế VAT) '),T('(Bằng chữ: ' + d.totalWords + './.)',{italics:true})]));
+  d.pays.forEach(function(it, i) {
+    const lead = i === 0
+      ? '+ Bên A đã đặt cọc (thanh toán lần 1) tương đương với ' + it.pctTxt + '% giá trị hợp đồng cho bên B số tiền là '
+      : '+ Bên A cần phải thanh toán lần ' + it.idx + ' tương đương ' + it.pctTxt + '% giá trị hợp đồng cho Bên B số tiền là ';
+    c.push(P([T(lead),T(it.fAmt + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + it.words + './.)',{italics:true})]));
+  });
   c.push(P([T('+ Bên B xuất hóa đơn GTGT cho Bên A theo thông tin trên.')]));
 
-  c.push(P([T('Biên bản được lập vào hồi 11 giờ 00 phút, ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y + '.')],{before:120}));
+  c.push(P([T('Biên bản được lập vào hồi 11 giờ 00 phút, ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y + '.')],{before:120,after:60}));
+  c.push(P([T('Biên bản này được lập thành 02 bản, mỗi bên giữ 01 bản có giá trị pháp lý như nhau.')]));
   c.push(...emptyLines(1));
   c.push(sigBlock(d.clientRep,'Mai Hải Đăng'));
-  c.push(P([T('Biên bản này được lập thành 02 bản, mỗi bên giữ 01 bản có giá trị pháp lý như nhau.')],{before:120}));
   return makeDoc(c);
 }
 
@@ -884,6 +1008,8 @@ function validate() {
   const cn = getContractNumber();
   if(!cn.code){ alert('Vui lòng chọn ngày ký hợp đồng.'); return null; }
   if(!$('clientAbbr').value.trim()){ alert('Vui lòng nhập tên viết tắt Bên A.'); return null; }
+  const pe = payError();
+  if(pe){ alert('Tiến độ thanh toán chưa hợp lệ: ' + pe); return null; }
   return getData();
 }
 
@@ -901,8 +1027,8 @@ async function generateAll() {
     showToast('📄 File 1/3 đã tải (Hợp đồng)');
     setAllBtnsLoading(true, '⏳ Đang tạo file 2/3...');
     await new Promise(function(r){ setTimeout(r, 1200); });
-    await saveSingle(buildPaymentRequest(d), '2-DNTT-' + safe + '.docx');
-    showToast('📄 File 2/3 đã tải (Đề nghị thanh toán)');
+    await saveSingle(buildPaymentRequest(d), '2-DNDC-' + safe + '.docx');
+    showToast('📄 File 2/3 đã tải (Đề nghị đặt cọc)');
     setAllBtnsLoading(true, '⏳ Đang tạo file 3/3...');
     await new Promise(function(r){ setTimeout(r, 1200); });
     await saveSingle(buildSettlement(d), '3-BBTL-' + safe + '.docx');
@@ -924,7 +1050,7 @@ async function generateSingle(type) {
     const safe = d.contractNumber.replace(/\//g,'-');
     const typeName = contractFileName(d.contractType);
     if(type==='contract')   await saveSingle(buildContract(d),       'HD-' + typeName + '-' + safe + '.docx');
-    if(type==='payment')    await saveSingle(buildPaymentRequest(d), 'DNTT-' + safe + '.docx');
+    if(type==='payment')    await saveSingle(buildPaymentRequest(d), 'DNDC-' + safe + '.docx');
     if(type==='settlement') await saveSingle(buildSettlement(d),     'BBTL-' + safe + '.docx');
     showToast('📥 File đang tải về máy!');
     if(btn){ btn.innerHTML = '✅ Đã tải!'; setTimeout(function(){ btn.innerHTML=origTxt; btn.disabled=false; }, 3000); }
@@ -934,6 +1060,10 @@ async function generateSingle(type) {
     console.error('generateSingle error:', e);
   }
 }
+
+// ===== INIT tiến độ thanh toán =====
+renderPayRows();
+calculatePrices();
 </script>
 </body>
 </html>
