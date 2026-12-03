@@ -558,7 +558,7 @@ function buildDieu2to7(d, c) {
   c.push(P([T('Đơn vị tính: VNĐ',{italics:true})]));
   c.push(priceTable(d.fP,d.fV,d.fT,d.totalWords));
   c.push(P([T('3.2  Điều khoản đặt cọc và thanh toán')],{before:160}));
-  c.push(P([T('- Bên A sẽ đặt cọc cho bên B 50% giá trị hợp đồng trước khi buổi chụp diễn ra với số tiền: '),T(`${d.fD} đồng `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})]));
+  c.push(P([T('- Bên A sẽ đặt cọc cho bên B 50% giá trị hợp đồng trước khi buổi chụp diễn ra với số tiền: '),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})]));
   c.push(P([T('- Bên A sẽ thanh toán cho bên B 100% giá trị hợp đồng (Bao gồm số tiền bên A đã đặt cọc) sau khi bên B đã hoàn thiện toàn bộ công việc theo Điều 1 của hợp đồng, trong vòng 07 ngày kể từ khi bên B hoàn thành công việc và bên A nhận được hóa đơn giá trị gia tăng')]));
   c.push(P([T('- Bên B sẽ gửi ảnh đã chỉnh sửa (không có watermark) để bên A tiến hành nghiệm thu. Sau khi bên A thanh toán đủ 100% giá trị hợp đồng, bên B có trách nhiệm bàn giao toàn bộ hình ảnh gốc và bản chỉnh sửa cuối cùng không chứa watermark, đúng theo yêu cầu đã thống nhất.')]));
   c.push(P([T('3.3  Hình thức đặt cọc và thanh toán:')]));
@@ -640,7 +640,7 @@ function buildPaymentRequest(d) {
   if(d.clientPhone) c.push(P([T(`Điện thoại: ${d.clientPhone}`)]));
   if(d.clientEmail) c.push(P([T(`Email: ${d.clientEmail}`)]));
   if(d.clientBankAccount) c.push(P([T(`Số TK: ${d.clientBankAccount}          Ngân hàng: ${d.clientBankName}`)]));
-  c.push(P([T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng '),T(`Số: ${d.contractNumber}`,{italics:true}),T(` ngày ${d.signD.d} tháng ${d.signD.m} năm ${d.signD.y}, Công ty TNHH Can Creative đề nghị thanh toán 50% chi phí dịch vụ Chụp ảnh quảng cáo, số tiền là `),T(`${d.fD} đồng `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})],{before:120}));
+  c.push(P([T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng '),T(`Số: ${d.contractNumber}`,{italics:true}),T(` ngày ${d.signD.d} tháng ${d.signD.m} năm ${d.signD.y}, Công ty TNHH Can Creative đề nghị thanh toán 50% chi phí dịch vụ Chụp ảnh quảng cáo, số tiền là `),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})],{before:120}));
   c.push(P([T('Số tiền trên gửi vào tài khoản của Công ty TNHH Can Creative theo thông tin:')],{before:120}));
   ['Tên tài khoản: Công ty TNHH Can Creative','Số tài khoản: 3638 6868 8888','Ngân hàng TMCP Á Châu ACB – Chi nhánh Hoàng Cầu'].forEach(x => c.push(P([T(x)],{indent:{left:720}})));
   c.push(...emptyLines(2));
@@ -688,9 +688,9 @@ function buildSettlement(d) {
 
   // Điều 2
   c.push(P([T('Điều 2: Thanh toán',{bold:true})],{before:160}));
-  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(`${d.fT} đồng `,{bold:true}),T('(bao gồm 08% thuế VAT) '),T(`(Bằng chữ: ${d.totalWords}).`,{italics:true})]));
-  c.push(P([T('+ Bên A đã thanh toán cho bên B số tiền là '),T(`${d.fD} đồng `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{italics:true})]));
-  c.push(P([T('+ Bên A cần phải thanh toán nốt cho Bên B số tiền còn lại là '),T(`${d.fR} đồng `,{bold:true}),T(`(Bằng chữ: ${d.remWords}).`,{italics:true})]));
+  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(`${d.fT} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.totalWords})`,{italics:true}),T(' (bao gồm 08% thuế VAT).')]));
+  c.push(P([T('+ Bên A đã thanh toán cho bên B số tiền là '),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{italics:true})]));
+  c.push(P([T('+ Bên A cần phải thanh toán nốt cho Bên B số tiền còn lại là '),T(`${d.fR} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.remWords}).`,{italics:true})]));
   c.push(P([T('+ Bên B xuất hóa đơn GTGT cho Bên A theo thông tin trên.')]));
 
   c.push(P([T(`Biên bản được lập vào hồi 11 giờ 00 phút, ngày ${d.signD.d} tháng ${d.signD.m} năm ${d.signD.y}.`)],{before:120}));

@@ -787,7 +787,7 @@ function buildDieu2to7(d, c) {
   c.push(P([T('3.2  Điều khoản thanh toán')],{before:160}));
   const nPay = d.pays.length;
   d.pays.forEach(function(it, i) {
-    const amt = [T(it.fAmt + ' đồng ',{bold:true}), T('(Bằng chữ: ' + it.words + ')',{bold:true,italics:true})];
+    const amt = [T(it.fAmt + ' VNĐ ',{bold:true}), T('(Bằng chữ: ' + it.words + ')',{bold:true,italics:true})];
     if(i === 0) {
       c.push(P([T('- Bên A sẽ đặt cọc (thanh toán lần 1) cho bên B ' + it.pctTxt + '% giá trị hợp đồng trước khi buổi quay phim diễn ra, ngay sau khi ký hợp đồng và bên A nhận được Giấy đề nghị đặt cọc với số tiền là '), ...amt, T('.')]));
     } else if(i === nPay-1) {
@@ -894,7 +894,7 @@ function buildPaymentRequest(d) {
     T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng '),
     T('Số: ' + d.contractNumber,{italics:true}),
     T(' ngày ' + d.signD.d + ' tháng ' + d.signD.m + ' năm ' + d.signD.y + ', Công ty TNHH Can Creative đề nghị đặt cọc ' + dep.pctTxt + '% chi phí dịch vụ Quay phim quảng cáo, số tiền là '),
-    T(dep.fAmt + ' đồng ',{bold:true}),
+    T(dep.fAmt + ' VNĐ ',{bold:true}),
     T('(Bằng chữ: ' + dep.words + ').', {bold:true,italics:true}),
   ],{before:120}));
   c.push(P([T('Số tiền trên gửi vào tài khoản của Công ty TNHH Can Creative theo thông tin:')],{before:120}));
@@ -943,12 +943,12 @@ function buildSettlement(d) {
 
   // Điều 2
   c.push(P([T('Điều 2: Thanh toán',{bold:true})],{before:160}));
-  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(d.fT + ' đồng ',{bold:true}),T('(bao gồm 08% thuế VAT) '),T('(Bằng chữ: ' + d.totalWords + ').',{italics:true})]));
+  c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(d.fT + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + d.totalWords + ')',{italics:true}),T(' (bao gồm 08% thuế VAT).')]));
   d.pays.forEach(function(it, i) {
     const lead = i === 0
       ? '+ Bên A đã đặt cọc (thanh toán lần 1) tương đương với ' + it.pctTxt + '% giá trị hợp đồng cho bên B số tiền là '
       : '+ Bên A cần phải thanh toán lần ' + it.idx + ' tương đương ' + it.pctTxt + '% giá trị hợp đồng cho Bên B số tiền là ';
-    c.push(P([T(lead),T(it.fAmt + ' đồng ',{bold:true}),T('(Bằng chữ: ' + it.words + ').',{italics:true})]));
+    c.push(P([T(lead),T(it.fAmt + ' VNĐ ',{bold:true}),T('(Bằng chữ: ' + it.words + ').',{italics:true})]));
   });
   c.push(P([T('+ Bên B xuất hóa đơn GTGT cho Bên A theo thông tin trên.')]));
 
