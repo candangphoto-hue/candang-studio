@@ -640,7 +640,7 @@ function buildPaymentRequest(d) {
   if(d.clientPhone) c.push(P([T(`Điện thoại: ${d.clientPhone}`)]));
   if(d.clientEmail) c.push(P([T(`Email: ${d.clientEmail}`)]));
   if(d.clientBankAccount) c.push(P([T(`Số TK: ${d.clientBankAccount}          Ngân hàng: ${d.clientBankName}`)]));
-  c.push(P([T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng '),T(`Số: ${d.contractNumber}`,{italics:true}),T(` ngày ${d.signD.d} tháng ${d.signD.m} năm ${d.signD.y}, Công ty TNHH Can Creative đề nghị thanh toán 50% chi phí dịch vụ Chụp ảnh quảng cáo, số tiền là `),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})],{before:120}));
+  c.push(P([T('Căn cứ theo khối lượng và giá trị dịch vụ đã được 2 bên thống nhất theo hợp đồng và biên bản nghiệm thu '),T(`Số: ${d.contractNumber}`,{italics:true}),T(` ngày ${d.signD.d} tháng ${d.signD.m} năm ${d.signD.y}, Công ty TNHH Can Creative đề nghị thanh toán 50% chi phí dịch vụ Chụp ảnh quảng cáo, số tiền là `),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{bold:true,italics:true})],{before:120}));
   c.push(P([T('Số tiền trên gửi vào tài khoản của Công ty TNHH Can Creative theo thông tin:')],{before:120}));
   ['Tên tài khoản: Công ty TNHH Can Creative','Số tài khoản: 3638 6868 8888','Ngân hàng TMCP Á Châu ACB – Chi nhánh Hoàng Cầu'].forEach(x => c.push(P([T(x)],{indent:{left:720}})));
   c.push(...emptyLines(2));
@@ -689,7 +689,7 @@ function buildSettlement(d) {
   // Điều 2
   c.push(P([T('Điều 2: Thanh toán',{bold:true})],{before:160}));
   c.push(P([T('+ Tổng số tiền cần thanh toán là '),T(`${d.fT} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.totalWords})`,{italics:true}),T(' (bao gồm 08% thuế VAT).')]));
-  c.push(P([T('+ Bên A đã thanh toán cho bên B số tiền là '),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{italics:true})]));
+  c.push(P([T('+ Bên A đã tạm ứng cho bên B số tiền là '),T(`${d.fD} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.depWords}).`,{italics:true})]));
   c.push(P([T('+ Bên A cần phải thanh toán nốt cho Bên B số tiền còn lại là '),T(`${d.fR} VNĐ `,{bold:true}),T(`(Bằng chữ: ${d.remWords}).`,{italics:true})]));
   c.push(P([T('+ Bên B xuất hóa đơn GTGT cho Bên A theo thông tin trên.')]));
 
